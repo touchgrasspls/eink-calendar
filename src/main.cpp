@@ -235,7 +235,14 @@ typedef std::function<void(String &)> LineFn;
 // Returns the HTTP status code (negative = connection/TLS problem).
 // Follows redirects (updates `url`). Either collects the body into `out` or streams lines to `onLine`.
 int dav(const char *method, String &url, const String &body, const char *depth, String *out, LineFn onLine) {
+  String allowed = cfgServer.startsWith("http") ? cfgServer : "https://" + cfgServer;
   for (int hop = 0; hop < 5; hop++) {
+    // Only ever send the CalSync login to the server typed on the setup page (never to another site,
+    // even if that server redirects or points elsewhere).
+    if (urlOrigin(url) != urlOrigin(allowed)) {
+      Serial.println("[dav] refusing to send login to another site: " + urlOrigin(url));
+      return -102;
+    }
     WiFiClientSecure client;
     client.setCACert(CA_CERTS);
     HTTPClient http;
