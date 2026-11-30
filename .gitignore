@@ -1,0 +1,4 @@
+.pio/
+src/ca_certs.h
+site/
+*.bin
