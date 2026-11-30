@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-ink calendar installer</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; line-height: 1.5; color: #1a1a1a; }
+    h1 { font-size: 1.6rem; }
+    ol li { margin-bottom: .5em; }
+    .box { background: #f4f4f4; border-radius: 8px; padding: 12px 16px; margin: 20px 0; }
+    code { background: #eaeaea; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>E-ink Outlook calendar</h1>
+  <p>Installs the calendar software onto the display (Waveshare e-Paper ESP32 board, e.g. a Bus Aunty).</p>
+
+  <ol>
+    <li>Use <b>Chrome or Edge</b> on a laptop. Plug the display in with a USB-C <b>data</b> cable.</li>
+    <li>Click <b>Install</b> below and pick the port (for example <code>COM6</code>).</li>
+    <li>First time: tick <b>Erase device</b> when asked. Updates later: don't erase (keeps your settings).</li>
+    <li>When it finishes, the screen shows setup steps: join the Wi-Fi <b>Calendar-Setup</b> on your phone and fill in the form.</li>
+  </ol>
+
+  <esp-web-install-button manifest="manifest.json">
+    <span slot="unsupported">This browser can't install. Please open this page in Chrome or Edge on a laptop.</span>
+  </esp-web-install-button>
+
+  <div class="box">
+    <b>Something wrong?</b> Click Install again and choose <b>Logs &amp; console</b> to see what the display is doing.
+    If it can't connect, hold the <b>BOOT</b> button, tap <b>EN</b>, release BOOT, then try again.
+  </div>
+</body>
+</html>
